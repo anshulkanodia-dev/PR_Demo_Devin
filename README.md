@@ -9,7 +9,7 @@ A sandbox repository for demoing Devin to clients. It covers three areas:
   exists, the pricing page does not. Devin builds it live at `src/app/pricing/page.tsx`.
 - **AppSec Remediation Bot:** Planted Checkmarx SAST (`CX-101`–`CX-103`) and Black Duck
   SCA (`BD-201`–`BD-202`) findings in `src/ledger/` and `security/`, sandboxed `.npmrc`
-  Artifactory pattern, and a GitProxy branch-naming CI check (`^wf-sec/[A-Z]+-[0-9]+-.*$`).
+  Artifactory pattern, and a GitProxy branch-naming CI check (`^wf-sec/[A-Z]+-[0-9]+-.+$`).
 
 ## Demo guides
 

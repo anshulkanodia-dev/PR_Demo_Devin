@@ -14,8 +14,8 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ ! "$HEAD_REF" =~ ^wf-sec/[A-Z]+-[0-9]+-.*$ ]]; then
-            echo "Branch '$HEAD_REF' violates GitProxy naming policy: expected ^wf-sec/[A-Z]+-[0-9]+-.*$"
+          if [[ ! "$HEAD_REF" =~ ^wf-sec/[A-Z]+-[0-9]+-.+$ ]]; then
+            echo "Branch '$HEAD_REF' violates GitProxy naming policy: expected ^wf-sec/[A-Z]+-[0-9]+-.+$"
             exit 1
           fi
           echo "GitProxy branch policy passed: $HEAD_REF"

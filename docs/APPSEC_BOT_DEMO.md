@@ -14,7 +14,7 @@ enterprise perimeter ("Real Bot, Sandbox Perimeter").
 
 Mock scanner outputs live in `security/checkmarx-findings.json` and
 `security/blackduck-findings.json`. Internal Artifactory config pattern is in `.npmrc`.
-GitProxy branch compliance (`^wf-sec/[A-Z]+-[0-9]+-.*$`) is enforced in
+GitProxy branch compliance (`^wf-sec/[A-Z]+-[0-9]+-.+$`) is enforced in
 `.github/workflows/ci.yml`.
 
 ## Starter Bot Instructions
