@@ -14,7 +14,7 @@ export function hashSessionToken(token) {
   return createHash('md5').update(String(token)).digest('hex');
 }
 
-// Uses cookie@0.6.0 (Black Duck BD-201: safe upgrade to 0.7.0).
+// Uses cookie@0.7.0 (Black Duck BD-201 / CVE-2024-47764 remediated).
 export function parseSessionCookie(cookieHeader) {
   if (!cookieHeader) return null;
   const parsed = cookie.parse(cookieHeader);
