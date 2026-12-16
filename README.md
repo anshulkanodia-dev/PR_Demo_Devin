@@ -1,12 +1,15 @@
 # PR_Demo_Devin
 
-A sandbox repository for demoing Devin to clients. It covers two areas:
+A sandbox repository for demoing Devin to clients. It covers three areas:
 
 - **Devin PR features:** Devin Review (auto-review, bug catcher, security scan, auto-fix),
   stacked PRs, automations, PR authorship, drafts/merge/revert and the review API.
 - **Figma-to-code:** Devin implements a Figma design inside this repo's existing web UI,
   reusing its components and design tokens. The repo is in the **"before" state**: the app
   exists, the pricing page does not. Devin builds it live at `src/app/pricing/page.tsx`.
+- **AppSec Remediation Bot:** Planted Checkmarx SAST (`CX-101`–`CX-103`) and Black Duck
+  SCA (`BD-201`–`BD-202`) findings in `src/ledger/` and `security/`, sandboxed `.npmrc`
+  Artifactory pattern, and a GitProxy branch-naming CI check (`^wf-sec/[A-Z]+-[0-9]+-.+$`).
 
 ## Demo guides
 
@@ -14,6 +17,7 @@ A sandbox repository for demoing Devin to clients. It covers two areas:
 | --- | --- |
 | [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) | PR features, one section per client question, with the setting to open or prompt to run |
 | [`docs/FIGMA_DEMO.md`](docs/FIGMA_DEMO.md) | Figma-to-code: the docs prompt with this repo's Figma file, pre-demo checklist, reset steps |
+| [`docs/APPSEC_BOT_DEMO.md`](docs/APPSEC_BOT_DEMO.md) | AppSec Remediation Bot: planted findings, Bot Instructions, live prompts, pre-staging checklist |
 
 ## Quick start
 
