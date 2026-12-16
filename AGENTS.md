@@ -17,7 +17,8 @@ All three checks must pass before opening or updating a PR.
 
 ## Branches and PRs
 
-- Branch naming: `devin/<unix-timestamp>-<short-description>`.
+- Branch naming: `wf-sec/<FINDING-ID>-<short-slug>` (enforced on PRs by the
+  `gitproxy-branch-policy` CI job; regex `^wf-sec/[A-Z]+-[0-9]+-.*$`).
 - Base branch is `main`. Never push directly to `main`.
 - PR titles: imperative mood, no ticket prefix (e.g. "Add owner filter to task list").
 - PR descriptions follow `.github/pull_request_template.md`.

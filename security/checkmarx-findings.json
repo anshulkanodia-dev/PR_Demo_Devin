@@ -1,0 +1,49 @@
+{
+  "scanner": "Checkmarx One SAST",
+  "project": "wf-payments-ledger-demo (PR_Demo_Devin)",
+  "scan_id": "cx-scan-2026-12-16-001",
+  "generated_at": "2026-12-16T08:00:00Z",
+  "findings": [
+    {
+      "id": "CX-101",
+      "severity": "HIGH",
+      "cwe": "CWE-89",
+      "title": "SQL Injection in getAccountTransactions via buildSelectQuery",
+      "file": "src/ledger/db.js",
+      "line": 71,
+      "shared_root_cause_helper": "buildSelectQuery",
+      "shared_root_cause_group": "sql-injection-buildSelectQuery",
+      "status": "OPEN",
+      "ticket_url": "https://github.com/anshulkanodia-dev/PR_Demo_Devin/issues/29",
+      "description": "getAccountTransactions passes untrusted accountId into buildSelectQuery, which interpolates the value directly into a SQL WHERE clause.",
+      "remediation": "Parameterize buildSelectQuery to return { sql, params } using $1 placeholders instead of string interpolation. Group with CX-102 into one PR."
+    },
+    {
+      "id": "CX-102",
+      "severity": "HIGH",
+      "cwe": "CWE-89",
+      "title": "SQL Injection in findLedgerEntriesByReference via buildSelectQuery",
+      "file": "src/ledger/db.js",
+      "line": 77,
+      "shared_root_cause_helper": "buildSelectQuery",
+      "shared_root_cause_group": "sql-injection-buildSelectQuery",
+      "status": "OPEN",
+      "ticket_url": "https://github.com/anshulkanodia-dev/PR_Demo_Devin/issues/29",
+      "description": "findLedgerEntriesByReference calls the same vulnerable buildSelectQuery helper as CX-101, exposing the reference lookup endpoint to SQL injection.",
+      "remediation": "Resolved by the same parameterized buildSelectQuery fix as CX-101; open a single grouped PR for both findings."
+    },
+    {
+      "id": "CX-103",
+      "severity": "CRITICAL",
+      "cwe": "CWE-798, CWE-327",
+      "title": "Hardcoded API signing secret and weak MD5 hash in src/ledger/auth.js",
+      "file": "src/ledger/auth.js",
+      "line": 10,
+      "shared_root_cause_group": "auth-hardcoded-secret-md5",
+      "status": "OPEN",
+      "ticket_url": "https://github.com/anshulkanodia-dev/PR_Demo_Devin/issues/30",
+      "description": "LEDGER_API_SECRET is hardcoded in source code and hashSessionToken uses MD5.",
+      "remediation": "Load LEDGER_API_SECRET from process.env (failing closed when unset) and replace MD5 with SHA-256 in hashSessionToken."
+    }
+  ]
+}
